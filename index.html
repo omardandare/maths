@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes exercices de maths</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFF8EE;color:#2B2D42;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+.box{font-size:19px;line-height:1.5}
+.dot{display:inline-block;width:12px;height:12px;margin:0 4px;border-radius:50%;background:#9B5DE5;animation:b 1s infinite alternate}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes b{from{transform:translateY(0);opacity:.4}to{transform:translateY(-8px);opacity:1}}
+button{margin-top:16px;border:none;border-radius:14px;padding:12px 18px;font:inherit;font-weight:600;background:#2B2D42;color:#fff}
+</style>
+</head>
+<body>
+<div class="box" id="m"><div><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><p>Chargement de tes exercices…</p></div>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwvhQ8y33MEPKcmzMbc-dR8xz3JJcGWL2x3MbqXZ_P4U8dghMzfsdo41ovpVDo0NBg4FA/exec';
+  var code = new URLSearchParams(location.search).get('e') || '';
+  function fail(msg) {
+    document.getElementById('m').innerHTML = '<p>' + msg + '</p><button onclick="location.reload()">Réessayer</button>';
+  }
+  if (!code) { document.getElementById('m').innerHTML = '<p>🔒 Il manque ton code.<br>Ouvre le lien personnel envoyé par ton prof.</p>'; return; }
+  fetch(API + '?api=page&e=' + encodeURIComponent(code), { credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (html) {
+      if (html.indexOf('<') < 0) throw new Error('vide');
+      document.open(); document.write(html); document.close();
+    })
+    .catch(function () { fail('📶 Impossible de charger tes exercices.<br>Vérifie ta connexion internet.'); });
+})();
+</script>
+</body>
+</html>
